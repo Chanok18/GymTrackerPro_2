@@ -81,6 +81,7 @@ fun AppNavigation() {
             val usuarioId = backStackEntry.arguments?.getInt("usuarioId") ?: 0
             MenuPrincipalScreen(
                 usuarioId = usuarioId,
+                usuarioViewModel = usuarioViewModel,
                 onNavigateToLista = { navController.navigate(Screen.ListaRutinas.createRoute(usuarioId)) },
                 onNavigateToAgregar = { navController.navigate(Screen.AgregarRutina.createRoute(usuarioId)) },
                 onNavigateToPerfil = { navController.navigate(Screen.Perfil.createRoute(usuarioId)) },
@@ -145,6 +146,7 @@ fun AppNavigation() {
             PerfilUsuarioScreen(
                 usuarioId = usuarioId,
                 viewModel = usuarioViewModel,
+                rutinaViewModel = rutinaViewModel,
                 onBack = { navController.popBackStack() },
                 onLogout = {
                     navController.navigate(Screen.Login.route) {

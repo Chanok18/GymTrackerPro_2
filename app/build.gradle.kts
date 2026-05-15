@@ -35,8 +35,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    // Solución al aviso de deprecación: usamos compilerOptions
     kotlin {
+        jvmToolchain(17)
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
@@ -57,7 +57,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
 
-    // RUTA CORREGIDA: Debe coincidir exactamente con el nombre en libs.versions.toml
     implementation(libs.androidx.compose.material.icons.extended)
 
     implementation(libs.androidx.navigation.compose)

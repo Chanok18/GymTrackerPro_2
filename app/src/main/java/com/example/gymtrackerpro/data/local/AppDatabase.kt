@@ -1,11 +1,14 @@
 package com.example.gymtrackerpro.data.local
+
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.gymtrackerpro.data.model.Rutina
 import com.example.gymtrackerpro.data.model.Usuario
-@Database(entities = [Usuario::class, Rutina::class], version = 1, exportSchema = false)
+
+// Aumentamos a versión 3 para forzar la limpieza de datos antiguos
+@Database(entities = [Usuario::class, Rutina::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun usuarioDao(): UsuarioDao
@@ -21,7 +24,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "gym_tracker_db"
-                ).build()
+                )
+                .fallbackToDestructiveMigration() // Esto borra la base vieja y crea la nueva automáticamente
+                .build()
                 INSTANCE = instance
                 instance
             }

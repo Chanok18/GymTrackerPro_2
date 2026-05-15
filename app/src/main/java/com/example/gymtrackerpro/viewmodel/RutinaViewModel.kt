@@ -14,18 +14,29 @@ class RutinaViewModel(private val repository: RutinaRepository) : ViewModel() {
 
     // Estados para el formulario de agregar/editar rutina
     var nombre by mutableStateOf("")
+    var grupoMuscular by mutableStateOf("")
+    var series by mutableStateOf("")
+    var repeticiones by mutableStateOf("")
+    var peso by mutableStateOf("")
+    var fecha by mutableStateOf("")
     var descripcion by mutableStateOf("")
 
     // Función para obtener las rutinas de un usuario específico
     fun getRutinas(usuarioId: Int): Flow<List<Rutina>> {
         return repository.obtenerRutinas(usuarioId)
     }
+
     // Cargar datos para editar
     fun cargarRutina(rutinaId: Int) {
         viewModelScope.launch {
             val rutina = repository.obtenerRutinaPorId(rutinaId)
             if (rutina != null) {
                 nombre = rutina.nombre
+                grupoMuscular = rutina.grupoMuscular
+                series = rutina.series
+                repeticiones = rutina.repeticiones
+                peso = rutina.peso
+                fecha = rutina.fecha
                 descripcion = rutina.descripcion
             }
         }
@@ -38,6 +49,11 @@ class RutinaViewModel(private val repository: RutinaRepository) : ViewModel() {
             val nuevaRutina = Rutina(
                 usuarioId = usuarioId,
                 nombre = nombre,
+                grupoMuscular = grupoMuscular,
+                series = series,
+                repeticiones = repeticiones,
+                peso = peso,
+                fecha = fecha,
                 descripcion = descripcion
             )
             repository.insertarRutina(nuevaRutina)
@@ -52,6 +68,11 @@ class RutinaViewModel(private val repository: RutinaRepository) : ViewModel() {
                 id = rutinaId,
                 usuarioId = usuarioId,
                 nombre = nombre,
+                grupoMuscular = grupoMuscular,
+                series = series,
+                repeticiones = repeticiones,
+                peso = peso,
+                fecha = fecha,
                 descripcion = descripcion
             )
             repository.actualizarRutina(rutinaActualizada)
@@ -68,6 +89,11 @@ class RutinaViewModel(private val repository: RutinaRepository) : ViewModel() {
 
     fun limpiarCampos() {
         nombre = ""
+        grupoMuscular = ""
+        series = ""
+        repeticiones = ""
+        peso = ""
+        fecha = ""
         descripcion = ""
     }
 }

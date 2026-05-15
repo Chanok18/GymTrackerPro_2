@@ -19,5 +19,10 @@ data class Rutina(
     val id: Int = 0,
     val usuarioId: Int,
     val nombre: String,
-    val descripcion: String
+    val grupoMuscular: String = "",
+    val series: String = "",
+    val repeticiones: String = "",
+    val peso: String = "",
+    val fecha: String = "",
+    val descripcion: String = "" // Mantengo esto por compatibilidad o notas extras
 )
